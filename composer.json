@@ -12,21 +12,12 @@
   ],
   "type": "library",
   "require": {
-    "morphp/medas-core": "^4.6",
+    "morphp/medas-core": "^5",
     "php": "^8.4"
-  },
-  "require-dev": {
-    "morphp/medas-service-manager": "^4",
-    "phpunit/phpunit": "^10"
   },
   "autoload": {
     "psr-4": {
       "Medas\\ObjectInstantiator\\": "src/"
-    }
-  },
-  "autoload-dev": {
-    "psr-4": {
-      "Medas\\ObjectInstantiatorTest\\": "tests/"
     }
   }
 }

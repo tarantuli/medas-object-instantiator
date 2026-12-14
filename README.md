@@ -209,3 +209,7 @@ $handler = $instantiator->instantiate($handlerClass);
 ```
 
 **Caching** — after deploying new code, clear the cache (post-install does this), so plans compiled for the old code are not used. In development mode, changed classes are detected automatically.
+
+## Tests
+
+The tests are in `medas-di-tests`, next to this package: they resolve services through a service manager, which needs this package in turn, so they test both together against the working copies.

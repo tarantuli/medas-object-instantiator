@@ -6,6 +6,7 @@ namespace Medas\ObjectInstantiator\ArgumentResolving;
 
 use Medas\Core\{
     CompiledValue,
+    Exceptions\IntersectionTypeNotSupported,
     Exceptions\MultipleImplementorsFound,
     Exceptions\MultipleImplementorsFoundForParameter,
     HandlesByCompiling,
@@ -49,12 +50,18 @@ readonly class ServiceFinderByType implements CompilableParameterResolver
      *
      * For a union type, the types are tried in the order reflection reports them. The first one a service provides is
      * used, and the first ambiguous one ends the search.
+     *
+     * @throws IntersectionTypeNotSupported When the type is, or contains, an intersection type.
      */
     public function compile(
         \ReflectionParameter|\ReflectionProperty $parameter
     ): CompiledValue|AmbiguousServiceParameter|null
     {
         foreach (normalizeType($parameter->getType()) as $type) {
+            if ($type instanceof \ReflectionIntersectionType) {
+                throw new IntersectionTypeNotSupported($parameter, $type);
+            }
+
             $typeName = $type->getName();
 
             try {
