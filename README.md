@@ -213,3 +213,11 @@ $handler = $instantiator->instantiate($handlerClass);
 ## Tests
 
 The tests are in `medas-di-tests`, next to this package: they resolve services through a service manager, which needs this package in turn, so they test both together against the working copies.
+
+## License
+
+Copyright (c) Patrick Morpey
+
+This package is licensed under the [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/); see the `LICENSE` file.
+In short: you may use it in any project, commercial or otherwise. If you distribute modified versions of these files,
+those files must stay under the MPL 2.0 with their copyright notices intact.

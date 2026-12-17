@@ -11,6 +11,7 @@
     }
   ],
   "type": "library",
+  "license": "MPL-2.0",
   "require": {
     "morphp/medas-core": "^5",
     "php": "^8.4"
